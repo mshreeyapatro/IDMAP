@@ -2683,7 +2683,9 @@ export default function ForecastView({ telemetryMode = 'simulated', onToggleTele
                       {seasonal?.primary_landfall_target ? `${seasonal.primary_landfall_target} Coast` : 'Bay of Bengal Basin Clear'}
                     </strong>
                     <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
-                      {seasonal?.primary_landfall_sector || 'Dhamra / Kendrapara Sector'}
+                      {seasonal?.is_cyclone_active
+                        ? (seasonal?.primary_landfall_sector || 'Dhamra / Kendrapara Sector')
+                        : 'All Odisha Coastal Sectors Clear'}
                     </span>
                   </div>
 
